@@ -45,7 +45,7 @@
         { q: 'البرنامج محتاج إنترنت؟', a: 'لأ. البيع والتقارير وكل حاجة شغّالة من غير نت. النت بيلزم بس للنسخة الاحتياطية على درايف، والتحديثات، ومزامنة الفروع لو عندك الإضافة دي.' },
         { q: 'بياناتي بتروح فين؟', a: 'بتفضل على جهازك انت، وإحنا مابنستقبلش أي بيانات. ولو فعّلت النسخ الاحتياطي، النسخ بتروح على حساب ⁦Google Drive⁩ بتاعك.' },
         { q: 'التجربة المجانية فيها إيه؟', a: '7 أيام بكل المميزات. بعدها البرنامج بيطلب مفتاح تفعيل.' },
-        { q: 'البرنامج بكام؟', a: 'أسعار ⁦Z Shop⁩ في صفحته تحت «الأسعار»: فرع واحد بتدفعه مرة واحدة من غير رسوم سنوية، وأكتر من فرع اشتراك سنوي لكل فرع. وخدمة الصيانة اختيارية في الحالتين. ولـ ⁦Z Gym⁩ كلّمنا على واتساب.' },
+        { q: 'البرنامج بكام؟', a: 'أسعار ⁦Z Shop⁩ في صفحته تحت «الأسعار»: فرع واحد بتدفعه مرة واحدة من غير رسوم سنوية، وأكتر من فرع اشتراك سنوي لكل فرع. وخدمة الصيانة اختيارية في الحالتين. و⁦Z Gym⁩ بنفس سعر الفرع الواحد، وسعره في صفحته تحت «السعر».' },
         { q: 'التفعيل بيتم إزاي؟', a: 'البرنامج بيطلعلك كود الجهاز. ابعته على واتساب ⁦01551157197⁩ ونبعتلك المفتاح. المفتاح مربوط بالجهاز ده.' },
         { q: 'ويندوز بيقول ⁦Windows protected your PC⁩، أعمل إيه؟', a: 'ده تحذير عادي بيظهر لأي برنامج جديد. اضغط ⁦More info⁩ وبعدين ⁦Run anyway⁩. في صفحة كل برنامج فيه صورة للخطوة دي.' },
         { q: 'بيشتغل على أي ويندوز؟', a: 'ويندوز 10 أو 11 نسخة ⁦64-bit⁩.' }
@@ -116,7 +116,7 @@
         { q: 'Does it need the internet?', a: 'No. Selling and reports work offline. Internet is only used for Drive backup, updates and branch sync.' },
         { q: 'Where is my data?', a: 'On your own PC. We receive nothing. Backups go to your own Google Drive.' },
         { q: 'What is in the free trial?', a: '7 days with every feature. Then the app asks for a licence key.' },
-        { q: 'How much does it cost?', a: 'Z Shop prices are on its page under Pricing: one branch paid once with no yearly fee, or several branches by the year per branch. Maintenance is optional with either. For Z Gym, message us on WhatsApp.' },
+        { q: 'How much does it cost?', a: 'Z Shop prices are on its page under Pricing: one branch paid once with no yearly fee, or several branches by the year per branch. Maintenance is optional with either. Z Gym costs the same as one branch; see Pricing on its page.' },
         { q: 'How do I activate?', a: 'Send the device code shown in the app to WhatsApp 01551157197. The key is tied to that PC.' },
         { q: 'Windows says “Windows protected your PC”', a: 'That is normal for new apps. Click More info, then Run anyway.' },
         { q: 'Which Windows versions?', a: 'Windows 10 or 11, 64-bit.' }
@@ -237,6 +237,8 @@
     },
     {
       id: 'gym', name: 'Z Gym', repo: 'Ahmed-Fahmy55/ZGym-Releases', exe: 'GymManager.exe', apk: 'ZGym.apk', icon: 'fitness_center', hero: 'dashboard',
+      // The price, in EGP: the same as one Z Shop branch.
+      pricing: { oneTime: 4000, trialDays: 7 },
       shots: ['checkin-ok', 'members', 'payments', 'employees', 'supplements', 'reports'],
       guidePdf: 'docs/ZGym-User-Guide.pdf', privacy: 'gym/privacy.html', extraDocs: [],
       ar: {
@@ -256,9 +258,18 @@
           { icon: 'bar_chart', t: 'التقارير', items: ['الإيراد ناقص المرتبات = الصافي', 'الحضور اليومي، والجديد مقابل التجديد', 'الساري والمنتهي، والإيراد حسب الباقة', 'التسجيل حسب المدرب، والمشتركين حسب المنطقة', 'أوقات الذروة والهدوء، وأيام التمرين المفضلة', 'فلترة بالتاريخ، ⁦CSV⁩، وملخص للطباعة'] },
           { icon: 'chat', t: 'واتساب', items: ['رسالة ترحيب للمشترك الجديد', 'إشعارات أوتوماتيك للمدير عن طريق ⁦WhatsApp Business API⁩'] },
           { icon: 'palette', t: 'شكل الجيم بتاعك', items: ['لوجو الجيم على الكروت والإيصالات', 'كذا ثيم ألوان', 'جولة تعريفية جوّه البرنامج'] },
-          { icon: 'backup', t: 'نسخة احتياطية على ⁦Google Drive⁩', badge: 'قريباً', items: ['نسخة يومية على درايفك، وترجيع بضغطة على جهاز جديد'] }
+          { icon: 'backup', t: 'نسخة احتياطية على ⁦Google Drive⁩', items: ['نسخة يومية على درايفك، وترجيع بضغطة على جهاز جديد'] }
         ],
         hardware: ['بوابات وأبواب وأجهزة بصمة ⁦ZKTeco⁩', 'بوابات وأبواب ⁦Hikvision⁩', 'قارئ ⁦QR⁩ أو باركود', 'طابعة حرارية للإيصالات'],
+        pricing: {
+          eyebrow: 'السعر', title: 'سعر واحد، والبرنامج ليك على طول', sub: 'السعر بالجنيه المصري. جرّب البرنامج 7 أيام ببلاش بكل المميزات قبل ما تدفع.',
+          currency: 'ج.م', free: 'مجاناً', days: 'أيام',
+          single: { name: 'جيم واحد', who: 'الجيم كله على جهاز واحد', unit: 'مرة واحدة', yearly: 'رسوم سنوية', none: 'مفيش', trial: 'تجربة مجانية',
+            items: ['كل مميزات البرنامج اللي فوق', 'البرنامج ليك على طول، من غير تجديد', 'بياناتك على جهازك، ومن غير إنترنت خالص', 'نسخة احتياطية على ⁦Google Drive⁩ بتاعك', 'تطبيق الموبايل للمدير', 'التحديثات مجاناً على طول'] },
+          maintenance: 'خدمة الصيانة', maintenanceValue: 'اختيارية — كلّمنا', maintenanceNote: 'خدمة الصيانة اختيارية، وسعرها على واتساب.',
+          note: 'البرنامج ملكك من غير تجديد ولا اشتراك.',
+          cta: 'اطلب البرنامج على واتساب', wa: 'أهلاً، عايز أشترك في Z Gym.'
+        },
         phone: { title: 'تابع الجيم من موبايلك', sub: 'تطبيق ⁦Z Gym⁩ للأندرويد لصاحب الجيم: المشتركين والحضور والفلوس، في أي وقت ومن أي مكان.', alt: 'لوحة المتابعة في تطبيق ⁦Z Gym⁩ على الموبايل', items: ['افتح نسخة الجيم اللي البرنامج بيرفعها على ⁦Google Drive⁩ وشوف كل الأرقام', 'المشتركين بحالة كل اشتراك، والتجديدات والزيارات لكل مشترك', 'حضور أي يوم، ومين جوه الجيم دلوقتي', 'إيراد ومصاريف وصافي كل شهر، ومدفوعاته بوسيلة الدفع', 'الموظفين ومرتباتهم، والمكمّلات ومبيعاتها', 'للقراءة بس، بكلمة مرور المدير، ومن غير إنترنت'] },
         gallery: ['تسجيل الحضور', 'الأعضاء والاشتراكات', 'المدفوعات والتجديدات', 'الموظفين', 'المكملات والمبيعات', 'التقارير']
       },
@@ -279,9 +290,18 @@
           { icon: 'bar_chart', t: 'Reports', items: ['Revenue minus salaries = net', 'Peak and quiet hours', 'Revenue by plan, members by area', 'CSV and printable summary'] },
           { icon: 'chat', t: 'WhatsApp', items: ['Welcome message for new members', 'Manager alerts via WhatsApp Business API'] },
           { icon: 'palette', t: 'Your gym’s look', items: ['Your logo on cards and receipts', 'Colour themes and a guided tour'] },
-          { icon: 'backup', t: 'Google Drive backup', badge: 'Soon', items: ['Daily copies and one-click restore'] }
+          { icon: 'backup', t: 'Google Drive backup', items: ['Daily copies and one-click restore'] }
         ],
         hardware: ['ZKTeco turnstiles, doors, fingerprint', 'Hikvision turnstiles and doors', 'QR / barcode scanners', 'Thermal receipt printers'],
+        pricing: {
+          eyebrow: 'Pricing', title: 'One price, yours to keep', sub: 'Price in Egyptian pounds. Try every feature free for 7 days before you pay.',
+          currency: 'EGP', free: 'Free', days: 'days',
+          single: { name: 'One gym', who: 'The whole gym on one PC', unit: 'one time', yearly: 'Yearly fee', none: 'None', trial: 'Free trial',
+            items: ['Every feature above', 'Yours to keep, no renewal', 'Your data on your PC, no internet needed', 'Backup to your own Google Drive', 'The phone app for the owner', 'Free updates, for good'] },
+          maintenance: 'Maintenance service', maintenanceValue: 'Optional — ask us', maintenanceNote: 'Maintenance is optional, priced on WhatsApp.',
+          note: 'The program is yours to keep, with no renewal or subscription.',
+          cta: 'Ask for Z Gym on WhatsApp', wa: 'Hi, I want to subscribe to Z Gym.'
+        },
         phone: { title: 'Your gym on your phone', sub: 'The Z Gym Android app for the owner: members, attendance and money, any time, from anywhere.', alt: 'The Z Gym phone dashboard', items: ['Open the copy the program backs up to Google Drive and see every figure', 'Members with their status, renewals and visits', 'Attendance for any day, and who is inside now', 'Each month’s revenue, expenses and net, and its payments by method', 'Staff and salaries, supplements and their sales', 'Read-only, signed in with the admin password, works offline'] },
         gallery: ['Check-in', 'Members & subscriptions', 'Payments & renewals', 'Staff', 'Supplements shop', 'Reports']
       }
@@ -602,26 +622,26 @@
     var bigMoney = function (v) { return '<b class="ltr">' + v.toLocaleString('en-US') + '</b><em>' + esc(l.currency) + '</em>'; };
     var row = function (k, v) { return '<div class="plan-row"><span>' + esc(k) + '</span><b>' + v + '</b></div>'; };
     var ticks = function (items) { return '<ul class="ticks">' + map(items, function (b) { return '<li>' + ic('check') + '<span>' + esc(b) + '</span></li>'; }) + '</ul>'; };
-    var perYear = n.perBranchYear * n.exampleBranches;
+    var perYear = (n.perBranchYear || 0) * (n.exampleBranches || 0);
 
     return '<section id="pricing" class="wrap sec-top">' +
       '<div class="sec-head"><span class="eyebrow">' + esc(l.eyebrow) + '</span><h2 class="h2">' + esc(l.title) + '</h2><p class="sec-sub">' + esc(l.sub) + '</p></div>' +
-      '<div class="plans">' +
-        '<article class="plan">' +
-          '<div class="plan-h"><span class="ibox">' + ic('storefront') + '</span><div><h3>' + esc(l.single.name) + '</h3><p>' + esc(l.single.who) + '</p></div></div>' +
+      '<div class="plans' + (l.multi && n.perBranchYear ? '' : ' plans-one') + '">' +
+        '<article class="plan' + (l.multi && n.perBranchYear ? '' : ' plan-gold') + '">' +
+          '<div class="plan-h"><span class="ibox">' + ic(p.icon || 'storefront') + '</span><div><h3>' + esc(l.single.name) + '</h3><p>' + esc(l.single.who) + '</p></div></div>' +
           '<div class="plan-price">' + bigMoney(n.oneTime) + '<span>' + esc(l.single.unit) + '</span></div>' +
           '<div class="plan-rows">' + row(l.single.yearly, esc(l.single.none)) + row(l.single.trial, '<span class="ltr">' + n.trialDays + '</span> ' + esc(l.days)) +
             row(l.maintenance, esc(l.maintenanceValue)) + '</div>' +
           ticks(l.single.items) +
         '</article>' +
-        '<article class="plan plan-gold">' +
+        (l.multi && n.perBranchYear ? '<article class="plan plan-gold">' +
           '<div class="plan-h"><span class="ibox">' + ic('cloud_sync') + '</span><div><h3>' + esc(l.multi.name) + '</h3><p>' + esc(l.multi.who) + '</p></div></div>' +
           '<div class="plan-price">' + bigMoney(n.perBranchYear) + '<span>' + esc(l.multi.unit) + '</span></div>' +
           '<div class="plan-rows">' + row(l.multi.min, '<span class="ltr">' + n.minBranches + '</span>') + row(l.multi.setup, money(n.setup)) +
             row(l.multi.warehouse, esc(l.free)) + row(l.multi.till, esc(l.free)) + row(l.maintenance, esc(l.maintenanceValue)) + '</div>' +
           ticks(l.multi.items) +
           '<p class="plan-example">' + esc(l.example(n.exampleBranches, (perYear).toLocaleString('en-US') + ' ' + l.currency, n.setup.toLocaleString('en-US') + ' ' + l.currency)) + '</p>' +
-        '</article>' +
+        '</article>' : '') +
       '</div>' +
       '<p class="plan-note">' + esc(l.maintenanceNote) + ' ' + esc(l.note) + '</p>' +
       '<a class="btn btn-wa btn-lg plan-cta" href="' + wa(l.wa) + '" target="_blank" rel="noopener">' + ic('chat', 'font-size:22px') + esc(l.cta) + '</a>' +
