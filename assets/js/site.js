@@ -239,7 +239,7 @@
       id: 'gym', name: 'Z Gym', repo: 'Ahmed-Fahmy55/ZGym-Releases', exe: 'GymManager.exe', apk: 'ZGym.apk', icon: 'fitness_center', hero: 'dashboard',
       // The price, in EGP: the same as one Z Shop branch.
       pricing: { oneTime: 4000, trialDays: 7 },
-      shots: ['checkin-ok', 'members', 'payments', 'employees', 'supplements', 'reports'],
+      shots: ['checkin-ok', 'members', 'payments', 'shift', 'employees', 'supplements', 'reports'],
       guidePdf: 'docs/ZGym-User-Guide.pdf', privacy: 'gym/privacy.html', extraDocs: [],
       ar: {
         kind: 'إدارة الجيم', forWho: 'للجيمات', tagline: 'اشتراكات وبوابات وموظفين في برنامج واحد',
@@ -271,7 +271,7 @@
           cta: 'اطلب البرنامج على واتساب', wa: 'أهلاً، عايز أشترك في Z Gym.'
         },
         phone: { title: 'تابع الجيم من موبايلك', sub: 'تطبيق ⁦Z Gym⁩ للأندرويد لصاحب الجيم: المشتركين والحضور والفلوس، في أي وقت ومن أي مكان.', alt: 'لوحة المتابعة في تطبيق ⁦Z Gym⁩ على الموبايل', items: ['افتح نسخة الجيم اللي البرنامج بيرفعها على ⁦Google Drive⁩ وشوف كل الأرقام', 'المشتركين بحالة كل اشتراك، والتجديدات والزيارات لكل مشترك', 'حضور أي يوم، ومين جوه الجيم دلوقتي', 'إيراد ومصاريف وصافي كل شهر، ومدفوعاته بوسيلة الدفع', 'الموظفين ومرتباتهم، والمكمّلات ومبيعاتها', 'للقراءة بس، بكلمة مرور المدير، ومن غير إنترنت'] },
-        gallery: ['تسجيل الحضور', 'الأعضاء والاشتراكات', 'المدفوعات والتجديدات', 'الموظفين', 'المكملات والمبيعات', 'التقارير']
+        gallery: ['تسجيل الحضور', 'الأعضاء والاشتراكات', 'المدفوعات والتجديدات', 'الوردية والدرج', 'الموظفين', 'المكملات والمبيعات', 'التقارير']
       },
       en: {
         kind: 'Gym management', forWho: 'for gyms', tagline: 'Memberships, turnstiles and staff in one app',
@@ -303,7 +303,7 @@
           cta: 'Ask for Z Gym on WhatsApp', wa: 'Hi, I want to subscribe to Z Gym.'
         },
         phone: { title: 'Your gym on your phone', sub: 'The Z Gym Android app for the owner: members, attendance and money, any time, from anywhere.', alt: 'The Z Gym phone dashboard', items: ['Open the copy the program backs up to Google Drive and see every figure', 'Members with their status, renewals and visits', 'Attendance for any day, and who is inside now', 'Each month’s revenue, expenses and net, and its payments by method', 'Staff and salaries, supplements and their sales', 'Read-only, signed in with the admin password, works offline'] },
-        gallery: ['Check-in', 'Members & subscriptions', 'Payments & renewals', 'Staff', 'Supplements shop', 'Reports']
+        gallery: ['Check-in', 'Members & subscriptions', 'Payments & renewals', 'Drawer & shifts', 'Staff', 'Supplements shop', 'Reports']
       }
     }
   ];
