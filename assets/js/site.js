@@ -236,7 +236,7 @@
       }
     },
     {
-      id: 'gym', name: 'Z Gym', repo: 'Ahmed-Fahmy55/ZGym-Releases', exe: 'GymManager.exe', icon: 'fitness_center', hero: 'dashboard',
+      id: 'gym', name: 'Z Gym', repo: 'Ahmed-Fahmy55/ZGym-Releases', exe: 'GymManager.exe', apk: 'ZGym.apk', icon: 'fitness_center', hero: 'dashboard',
       shots: ['checkin-ok', 'members', 'payments', 'employees', 'supplements', 'reports'],
       guidePdf: 'docs/ZGym-User-Guide.pdf', privacy: 'gym/privacy.html', extraDocs: [],
       ar: {
@@ -248,7 +248,8 @@
           { icon: 'card_membership', t: 'المشتركين والاشتراكات', items: ['بروفايل بالصورة والمنطقة وأيام ومواعيد التمرين', 'باقات بمدة وسعر وعدد حصص وأقصى أيام تجميد', 'تجديد وتجميد وفك تجميد، والتجميد بيخلص لوحده', 'خصم بمبلغ أو نسبة', 'كاش أو فيزا أو تحويل، ومحسوب على الموظف المسؤول'] },
           { icon: 'fingerprint', t: 'الدخول والبوابات', items: ['كارت عضوية ⁦QR⁩ أو باركود (اطبعه أو احفظه)، أو بصمة', 'تحكم مباشر في بوابات وأبواب ⁦ZKTeco⁩ و ⁦Hikvision⁩', 'الباب يفتح للاشتراك الساري بس، ويفضل مقفول لو منتهي أو متجمّد أو الحصص خلصت', 'ألوان فورية على شاشة الدخول', 'عدد اللي جوّه الجيم دلوقتي، وسجل يومي: مشتركين وموظفين وضيوف'] },
           { icon: 'redeem', t: 'مزايا الباقات والدعوات', items: ['كل باقة فيها عدد مزايا، زي دعوات الضيوف', 'الضيوف اللي المشترك بيعزمهم بيتسجلوا'] },
-          { icon: 'payments', t: 'المدفوعات', items: ['الإيراد لأي فترة', 'قائمة اللي محتاجين تجديد: منتهي أو فاضله 7 أيام', 'تصدير ⁦CSV⁩'] },
+          { icon: 'payments', t: 'المدفوعات', items: ['وسائل الدفع من الإعدادات: نقدي، فيزا، ⁦InstaPay⁩، محافظ إلكترونية', 'جنب كل اشتراك وتجديد اتدفع بإيه، والدفع بأكتر من وسيلة', 'الإيراد لأي فترة ومقسّم على وسائل الدفع', 'قائمة اللي محتاجين تجديد: منتهي أو فاضله 7 أيام', 'تصدير ⁦CSV⁩'] },
+          { icon: 'point_of_sale', t: 'الورديات والدرج', items: ['وردية بتبدأ برصيد الدرج وبتتقفل بعدّ النقدية', 'مصاريف بتتصرف من الدرج وبتتخصم من الصافي', 'المفروض والفعلي والعجز أو الزيادة لكل وردية', 'الموظف بيقفل من غير ما يشوف المفروض، والمدير بيشوف كل حاجة', 'بتتفعّل من الإعدادات وقت ما تحب'] },
           { icon: 'fitness_center', t: 'المدربين والبرامج', items: ['المدربين', 'برامج بمواعيد وعدد أماكن', 'تسجيل المشتركين في البرامج'] },
           { icon: 'groups', t: 'الموظفين والمرتبات', items: ['موظفين بالقسم والوظيفة، ولكل واحد دخول خاص', 'حضور بالـ ⁦QR⁩ أو البصمة', 'مرتبات بالحوافز، وإجازات سنوية ومرضي وبدون مرتب', 'ملخص حضور شهري'] },
           { icon: 'storefront', t: 'محل المكمّلات', items: ['منتجات ومخزون', 'المبيعات بتتسجل على الموظف، وعلى المشترك لو حبيت', 'تقرير مبيعات للمدير'] },
@@ -258,6 +259,7 @@
           { icon: 'backup', t: 'نسخة احتياطية على ⁦Google Drive⁩', badge: 'قريباً', items: ['نسخة يومية على درايفك، وترجيع بضغطة على جهاز جديد'] }
         ],
         hardware: ['بوابات وأبواب وأجهزة بصمة ⁦ZKTeco⁩', 'بوابات وأبواب ⁦Hikvision⁩', 'قارئ ⁦QR⁩ أو باركود', 'طابعة حرارية للإيصالات'],
+        phone: { title: 'تابع الجيم من موبايلك', sub: 'تطبيق ⁦Z Gym⁩ للأندرويد لصاحب الجيم: المشتركين والحضور والفلوس، في أي وقت ومن أي مكان.', alt: 'لوحة المتابعة في تطبيق ⁦Z Gym⁩ على الموبايل', items: ['افتح نسخة الجيم اللي البرنامج بيرفعها على ⁦Google Drive⁩ وشوف كل الأرقام', 'المشتركين بحالة كل اشتراك، والتجديدات والزيارات لكل مشترك', 'حضور أي يوم، ومين جوه الجيم دلوقتي', 'إيراد ومصاريف وصافي كل شهر، ومدفوعاته بوسيلة الدفع', 'الموظفين ومرتباتهم، والمكمّلات ومبيعاتها', 'للقراءة بس، بكلمة مرور المدير، ومن غير إنترنت'] },
         gallery: ['تسجيل الحضور', 'الأعضاء والاشتراكات', 'المدفوعات والتجديدات', 'الموظفين', 'المكملات والمبيعات', 'التقارير']
       },
       en: {
@@ -269,7 +271,8 @@
           { icon: 'card_membership', t: 'Members & subscriptions', items: ['Profiles with photo, area, usual days', 'Plans with sessions and max freeze days', 'Renew, freeze, auto-unfreeze', 'Discounts; cash, card or transfer'] },
           { icon: 'fingerprint', t: 'Check-in & access', items: ['QR/barcode cards or fingerprint', 'Controls ZKTeco and Hikvision doors', 'Stays shut if expired, frozen or out of sessions', '“Inside now” count and daily log'] },
           { icon: 'redeem', t: 'Plan perks & guests', items: ['Perks per plan, like guest passes', 'Invited guests are logged'] },
-          { icon: 'payments', t: 'Payments', items: ['Revenue for any period', 'Due for renewal within 7 days', 'CSV export'] },
+          { icon: 'payments', t: 'Payments', items: ['Payment methods set in Settings: cash, card, InstaPay, mobile wallets', 'How every subscription and renewal was paid; split payments', 'Revenue for any period, by payment method', 'Due for renewal within 7 days', 'CSV export'] },
+          { icon: 'point_of_sale', t: 'Drawer & shifts', items: ['Shifts start with a float and close with a cash count', 'Expenses paid from the drawer, off the net', 'Expected, counted and shortage or overage per shift', 'Staff close blind; the owner sees everything', 'Switched on in Settings whenever you want'] },
           { icon: 'fitness_center', t: 'Trainers & programs', items: ['Programs with schedule and capacity', 'Member enrolment'] },
           { icon: 'groups', t: 'Staff & HR', items: ['Own login, QR or fingerprint attendance', 'Salaries, bonuses and leave', 'Monthly attendance summary'] },
           { icon: 'storefront', t: 'Supplements shop', items: ['Products and stock', 'Sales per employee or member'] },
@@ -279,6 +282,7 @@
           { icon: 'backup', t: 'Google Drive backup', badge: 'Soon', items: ['Daily copies and one-click restore'] }
         ],
         hardware: ['ZKTeco turnstiles, doors, fingerprint', 'Hikvision turnstiles and doors', 'QR / barcode scanners', 'Thermal receipt printers'],
+        phone: { title: 'Your gym on your phone', sub: 'The Z Gym Android app for the owner: members, attendance and money, any time, from anywhere.', alt: 'The Z Gym phone dashboard', items: ['Open the copy the program backs up to Google Drive and see every figure', 'Members with their status, renewals and visits', 'Attendance for any day, and who is inside now', 'Each month’s revenue, expenses and net, and its payments by method', 'Staff and salaries, supplements and their sales', 'Read-only, signed in with the admin password, works offline'] },
         gallery: ['Check-in', 'Members & subscriptions', 'Payments & renewals', 'Staff', 'Supplements shop', 'Reports']
       }
     }
