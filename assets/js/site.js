@@ -159,7 +159,7 @@
       id: 'shop', name: 'Z Shop', repo: 'Ahmed-Fahmy55/ShopManagement-Releases', exe: 'ShopManagement.exe', apk: 'ZShop.apk', icon: 'storefront', hero: 'dashboard',
       shots: ['pos-cart', 'products', 'debts', 'stats', 'suppliers'],
       // The prices, in EGP. Every figure on the pricing section comes from here.
-      pricing: { oneTime: 4000, trialDays: 7, perBranchYear: 5000, minBranches: 2, setup: 2000, exampleBranches: 3 },
+      pricing: { oneTime: 4000, trialDays: 7, perBranchYear: 6000, minBranches: 2, setup: 2000, exampleBranches: 3 },
       guidePdf: 'docs/ShopManagement-User-Guide.pdf?v=4.12.0', privacy: 'privacy.html',
       extraDocs: [
         { href: 'docs/ShopManagement-GoogleDrive-Backup.pdf', ar: 'النسخ الاحتياطي على ⁦Google Drive⁩ (PDF)', en: 'Google Drive backup (PDF)' },
