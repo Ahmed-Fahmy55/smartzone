@@ -160,7 +160,7 @@
       shots: ['pos-cart', 'products', 'debts', 'stats', 'suppliers'],
       // The prices, in EGP. Every figure on the pricing section comes from here.
       pricing: { oneTime: 4000, trialDays: 7, perBranchYear: 6000, minBranches: 2, setup: 2000, exampleBranches: 3 },
-      guidePdf: 'docs/ShopManagement-User-Guide.pdf?v=4.12.0', privacy: 'privacy.html',
+      guidePdf: 'docs/ShopManagement-User-Guide.pdf?v=5.9.0', privacy: 'privacy.html',
       extraDocs: [
         { href: 'docs/ShopManagement-GoogleDrive-Backup.pdf', ar: 'النسخ الاحتياطي على ⁦Google Drive⁩ (PDF)', en: 'Google Drive backup (PDF)' },
         { href: 'docs/ShopManagement-Excel-Import.pdf', ar: 'استيراد المديونية من ⁦Excel⁩ (PDF)', en: 'Excel debt import (PDF)' },
