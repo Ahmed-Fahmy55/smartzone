@@ -419,7 +419,7 @@ img { max-width: 100%; display: block; }
 
 noscript .wrap { padding-block: 24px; }
 
-/* Pricing: two plans side by side, the server plan in gold. */
+/* Pricing: the plans side by side, the branches plan in gold. */
 .sec-sub { margin: 0; font-size: 17px; line-height: 1.7; color: var(--muted); max-width: 680px; }
 .plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 20px; }
 .plans-one { grid-template-columns: minmax(0, 520px); justify-content: center; }
@@ -435,7 +435,7 @@ noscript .wrap { padding-block: 24px; }
 .plan-rows { display: flex; flex-direction: column; border-block: 1px solid var(--line); }
 .plan-row { display: flex; justify-content: space-between; gap: 12px; padding: 11px 0; font-size: 15px; }
 .plan-row + .plan-row { border-top: 1px solid var(--line); }
-.plan-row span { color: var(--muted); }
+.plan-row > span { color: var(--muted); }
 .plan-row b { font-weight: 600; font-variant-numeric: tabular-nums; }
 .plan-example { margin: auto 0 0; padding: 12px 14px; border-radius: 12px; background: var(--surface2); font-size: 15px; line-height: 1.6; }
 .plan-note { margin: 20px 0 0; font-size: 15px; line-height: 1.7; color: var(--muted); }

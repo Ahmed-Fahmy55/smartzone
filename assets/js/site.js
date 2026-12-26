@@ -45,7 +45,7 @@
         { q: 'البرنامج محتاج إنترنت؟', a: 'لأ. البيع والتقارير وكل حاجة شغّالة من غير نت. النت بيلزم بس للنسخة الاحتياطية على درايف، والتحديثات، ومزامنة الفروع لو عندك الإضافة دي.' },
         { q: 'بياناتي بتروح فين؟', a: 'بتفضل على جهازك انت، وإحنا مابنستقبلش أي بيانات. ولو فعّلت النسخ الاحتياطي، النسخ بتروح على حساب ⁦Google Drive⁩ بتاعك.' },
         { q: 'التجربة المجانية فيها إيه؟', a: '7 أيام بكل المميزات. بعدها البرنامج بيطلب مفتاح تفعيل.' },
-        { q: 'البرنامج بكام؟', a: 'أسعار ⁦Z Shop⁩ في صفحته تحت «الأسعار»: فرع واحد بتدفعه مرة واحدة من غير رسوم سنوية، وأكتر من فرع اشتراك سنوي لكل فرع. وخدمة الصيانة اختيارية في الحالتين. و⁦Z Gym⁩ بنفس سعر الفرع الواحد، وسعره في صفحته تحت «السعر».' },
+        { q: 'البرنامج بكام؟', a: 'أسعار ⁦Z Shop⁩ في صفحته تحت «الأسعار»: جهاز واحد بتدفعه مرة واحدة من غير رسوم سنوية، وأكتر من كاشير أو فرع باشتراك سنوي. وخدمة الصيانة اختيارية في كل الباقات. و⁦Z Gym⁩ بنفس سعر الجهاز الواحد، وسعره في صفحته تحت «السعر».' },
         { q: 'التفعيل بيتم إزاي؟', a: 'البرنامج بيطلعلك كود الجهاز. ابعته على واتساب ⁦01551157197⁩ ونبعتلك المفتاح. المفتاح مربوط بالجهاز ده.' },
         { q: 'ويندوز بيقول ⁦Windows protected your PC⁩، أعمل إيه؟', a: 'ده تحذير عادي بيظهر لأي برنامج جديد. اضغط ⁦More info⁩ وبعدين ⁦Run anyway⁩. في صفحة كل برنامج فيه صورة للخطوة دي.' },
         { q: 'بيشتغل على أي ويندوز؟', a: 'ويندوز 10 أو 11 نسخة ⁦64-bit⁩.' }
@@ -116,7 +116,7 @@
         { q: 'Does it need the internet?', a: 'No. Selling and reports work offline. Internet is only used for Drive backup, updates and branch sync.' },
         { q: 'Where is my data?', a: 'On your own PC. We receive nothing. Backups go to your own Google Drive.' },
         { q: 'What is in the free trial?', a: '7 days with every feature. Then the app asks for a licence key.' },
-        { q: 'How much does it cost?', a: 'Z Shop prices are on its page under Pricing: one branch paid once with no yearly fee, or several branches by the year per branch. Maintenance is optional with either. Z Gym costs the same as one branch; see Pricing on its page.' },
+        { q: 'How much does it cost?', a: 'Z Shop prices are on its page under Pricing: one PC paid once with no yearly fee, or several tills or branches by the year. Maintenance is optional with every plan. Z Gym costs the same as one PC; see Pricing on its page.' },
         { q: 'How do I activate?', a: 'Send the device code shown in the app to WhatsApp 01551157197. The key is tied to that PC.' },
         { q: 'Windows says “Windows protected your PC”', a: 'That is normal for new apps. Click More info, then Run anyway.' },
         { q: 'Which Windows versions?', a: 'Windows 10 or 11, 64-bit.' }
@@ -159,7 +159,12 @@
       id: 'shop', name: 'Z Shop', repo: 'Ahmed-Fahmy55/ShopManagement-Releases', exe: 'ShopManagement.exe', apk: 'ZShop.apk', icon: 'storefront', hero: 'dashboard',
       shots: ['pos-cart', 'products', 'debts', 'stats', 'suppliers'],
       // The prices, in EGP. Every figure on the pricing section comes from here.
-      pricing: { oneTime: 4000, trialDays: 7, perBranchYear: 6000, minBranches: 2, setup: 2000, exampleBranches: 3 },
+      // extraBranches: what each branch past the ones included costs a year, up to the branch named (no `to`: every one after).
+      pricing: {
+        oneTime: 4000, trialDays: 7, setup: 2000, includedTills: 2, extraTillYear: 1000,
+        tillsYear: 6000,
+        branchesYear: 12000, includedBranches: 2, extraBranches: [{ to: 5, year: 3000 }, { year: 2000 }], exampleBranches: [3, 5, 10]
+      },
       guidePdf: 'docs/ShopManagement-User-Guide.pdf?v=5.10.0', privacy: 'privacy.html',
       extraDocs: [
         { href: 'docs/ShopManagement-GoogleDrive-Backup.pdf', ar: 'النسخ الاحتياطي على ⁦Google Drive⁩ (PDF)', en: 'Google Drive backup (PDF)' },
@@ -189,14 +194,18 @@
         pricing: {
           eyebrow: 'الأسعار', title: 'اختار الباقة اللي تناسب محلك', sub: 'الأسعار بالجنيه المصري. جرّب البرنامج 7 أيام ببلاش بكل المميزات قبل ما تدفع.',
           currency: 'ج.م', free: 'مجاناً', days: 'أيام',
-          single: { name: 'فرع واحد', who: 'محل واحد على جهاز واحد', unit: 'مرة واحدة', yearly: 'رسوم سنوية', none: 'مفيش', trial: 'تجربة مجانية',
+          single: { name: 'جهاز واحد', who: 'محل واحد على جهاز كاشير واحد', unit: 'مرة واحدة', yearly: 'رسوم سنوية', none: 'مفيش', trial: 'تجربة مجانية',
             items: ['كل مميزات البرنامج اللي فوق', 'البرنامج ليك على طول، من غير تجديد', 'بياناتك على جهازك، ومن غير إنترنت خالص', 'نسخة احتياطية على ⁦Google Drive⁩ بتاعك', 'التحديثات مجاناً على طول'] },
-          multi: { name: 'أكتر من فرع', who: 'كل فروعك على سيرفر سمارت زون', unit: 'للفرع في السنة', min: 'أقل عدد فروع', setup: 'تجهيز وتشغيل أول مرة', warehouse: 'المخزن الرئيسي', till: 'جهاز كاشير زيادة في نفس الفرع',
-            items: ['كل اللي في باقة الفرع الواحد، في كل فرع', 'ترخيص البرنامج على أجهزة الفروع داخل الاشتراك', 'مخزن رئيسي وتحويلات بين الفروع', 'تطبيق الموبايل بالتعديل للمدير', 'نسخة من بيانات المحل على السيرفر كل ليلة'] },
-          example: function (n, perYear, setup) { return 'مثال: ' + n + ' فروع = ' + perYear + ' في السنة، و' + setup + ' تجهيز مرة واحدة.'; },
-          maintenance: 'خدمة الصيانة', maintenanceValue: 'اختيارية — كلّمنا', maintenanceNote: 'في الباقتين خدمة صيانة اختيارية، وسعرها على واتساب.',
-          note: 'باقة الفرع الواحد ملكك من غير تجديد. وفي الفروع، لو ماجدّدتش الاشتراك بياناتك مش بتتمسح: السيرفر بيوقّف المزامنة بس لحد التجديد.',
-          cta: 'اطلب الباقة على واتساب', wa: 'أهلاً، عايز أشترك في Z Shop. عدد الفروع: '
+          tills: { name: 'فرع واحد بأكتر من كاشير', who: 'محل واحد على كذا جهاز، على سيرفر سمارت زون', unit: 'في السنة',
+            items: ['كل اللي في باقة الجهاز الواحد', 'ترخيص البرنامج على أجهزة الكاشير داخل الاشتراك', 'كل كاشير شايف مبيعات ومخزون التاني', 'البيع شغّال من غير نت، ويتزامن لما النت يرجع', 'تطبيق الموبايل بالتعديل للمدير', 'نسخة من بيانات المحل على السيرفر كل ليلة'] },
+          multi: { name: 'أكتر من فرع', who: 'كل فروعك على سيرفر سمارت زون', unit: 'في السنة لأول فرعين', warehouse: 'المخزن الرئيسي',
+            extra: function (from, to) { return to ? 'من الفرع ' + from + ' لـ ' + to + '، كل فرع' : 'من الفرع ' + from + ' وبعده، كل فرع'; },
+            items: ['كل اللي في باقة الجهاز الواحد، في كل فرع', 'ترخيص البرنامج على أجهزة الفروع داخل الاشتراك', 'مخزن رئيسي وتحويلات بين الفروع', 'تطبيق الموبايل بالتعديل للمدير', 'نسخة من بيانات المحل على السيرفر كل ليلة'] },
+          setup: 'تجهيز وتشغيل أول مرة', included: 'أجهزة الكاشير المشمولة', includedPerBranch: 'أجهزة الكاشير المشمولة في كل فرع', extraTill: 'كل جهاز كاشير زيادة', perYear: 'في السنة',
+          exampleTitle: 'الإجمالي في السنة:', exampleBranch: function (n) { return n + (n > 10 ? ' فرع' : ' فروع'); },
+          maintenance: 'خدمة الصيانة', maintenanceValue: 'اختيارية — كلّمنا', maintenanceNote: 'في كل الباقات خدمة صيانة اختيارية، وسعرها على واتساب.',
+          note: 'باقة الجهاز الواحد ملكك من غير تجديد. وفي باقات الاشتراك، لو ماجدّدتش الاشتراك بياناتك مش بتتمسح: السيرفر بيوقّف المزامنة بس لحد التجديد.',
+          cta: 'اطلب الباقة على واتساب', wa: 'أهلاً، عايز أشترك في Z Shop. عدد الفروع وأجهزة الكاشير: '
         },
         mb: { title: 'عندك أكتر من فرع؟', sub: 'إضافة الكاشيرات المتعددة والفروع: كذا كاشير في نفس المحل، أو كذا فرع، كلهم متزامنين عن طريق سحابة سمارت زون.', items: ['تحويلات بضاعة بين الفروع، بمخزن رئيسي أو من غيره، وكل تحويل بيفتح بالأصناف اللي فيه', 'تشوف أي فرع أو كل الفروع مع بعض: الرئيسية، المخزون، المبيعات، المديونيات، المصاريف، الإحصائيات', 'المنتجات والأسعار والموردين واحدة في كل الفروع، ومدير واحد برقم سري واحد', 'كذا كاشير في الفرع الواحد', 'البيع شغّال من غير نت، ويتزامن لما النت يرجع', 'كل فرع بيبيع بس المنتجات اللي عنده، وتقدر توقف صنف في فرع واحد والباقي يفضل يبيعه', 'لو جهاز ضاع، يترجّع من السيرفر'], branches: ['فرع 1', 'فرع 2', 'فرع 3'], cloud: 'سحابة سمارت زون', warehouse: 'المخزن الرئيسي', caption: 'كل فرع بيبيع أوفلاين ويتزامن لما النت يرجع' }
       },
@@ -223,21 +232,25 @@
         pricing: {
           eyebrow: 'Pricing', title: 'Pick the plan that fits your shop', sub: 'Prices in Egyptian pounds. Try every feature free for 7 days before you pay.',
           currency: 'EGP', free: 'Free', days: 'days',
-          single: { name: 'One branch', who: 'One shop on one PC', unit: 'one time', yearly: 'Yearly fee', none: 'None', trial: 'Free trial',
+          single: { name: 'One PC', who: 'One shop on one till', unit: 'one time', yearly: 'Yearly fee', none: 'None', trial: 'Free trial',
             items: ['Every feature above', 'Yours to keep, no renewal', 'Your data on your PC, no internet needed', 'Backup to your own Google Drive', 'Free updates, for good'] },
-          multi: { name: 'Several branches', who: 'All your branches on the Smart Zone server', unit: 'per branch per year', min: 'Minimum branches', setup: 'One-time setup', warehouse: 'Main warehouse', till: 'Extra till in a branch',
-            items: ['Everything in One branch, at every branch', 'The program licence on branch PCs is included', 'Main warehouse and transfers between branches', 'The phone app with editing for the owner', 'A nightly copy of the shop’s data on the server'] },
-          example: function (n, perYear, setup) { return 'Example: ' + n + ' branches = ' + perYear + ' a year, plus ' + setup + ' one-time setup.'; },
-          maintenance: 'Maintenance service', maintenanceValue: 'Optional — ask us', maintenanceNote: 'Both plans come with an optional maintenance service, priced on WhatsApp.',
-          note: 'One branch is yours to keep with no renewal. With branches, if you do not renew nothing is deleted: the server only pauses syncing until you renew.',
-          cta: 'Ask for a plan on WhatsApp', wa: 'Hi, I want to subscribe to Z Shop. Branches: '
+          tills: { name: 'One branch, several tills', who: 'One shop on several PCs, on the Smart Zone server', unit: 'a year',
+            items: ['Everything in the one-PC plan', 'The program licence on the till PCs is included', 'Every till sees the others’ sales and stock', 'Sells offline, syncs when back online', 'The phone app with editing for the owner', 'A nightly copy of the shop’s data on the server'] },
+          multi: { name: 'Several branches', who: 'All your branches on the Smart Zone server', unit: 'a year for the first two branches', warehouse: 'Main warehouse',
+            extra: function (from, to) { return to ? 'Each branch from ' + from + ' to ' + to : 'Each branch from ' + from + ' up'; },
+            items: ['Everything in the one-PC plan, at every branch', 'The program licence on branch PCs is included', 'Main warehouse and transfers between branches', 'The phone app with editing for the owner', 'A nightly copy of the shop’s data on the server'] },
+          setup: 'One-time setup', included: 'Tills included', includedPerBranch: 'Tills included in each branch', extraTill: 'Each extra till', perYear: 'a year',
+          exampleTitle: 'Total a year:', exampleBranch: function (n) { return n + ' branches'; },
+          maintenance: 'Maintenance service', maintenanceValue: 'Optional — ask us', maintenanceNote: 'Every plan comes with an optional maintenance service, priced on WhatsApp.',
+          note: 'The one-PC plan is yours to keep with no renewal. With the yearly plans, if you do not renew nothing is deleted: the server only pauses syncing until you renew.',
+          cta: 'Ask for a plan on WhatsApp', wa: 'Hi, I want to subscribe to Z Shop. Branches and tills: '
         },
         mb: { title: 'Several branches?', sub: 'The multi-till and multi-branch add-on syncs every till and branch through Smart Zone’s cloud.', items: ['Stock transfers between branches, with a main warehouse or without, each opened with what it carried', 'See one branch or all together', 'One catalogue, one price list, one admin PIN for every branch', 'Several tills in one branch', 'Sells offline, syncs when back online', 'Each branch sells only its own products, and one item can be stopped at one branch alone', 'Restore a lost PC from the server'], branches: ['Branch 1', 'Branch 2', 'Branch 3'], cloud: 'Smart Zone cloud', warehouse: 'Main warehouse', caption: 'Each branch sells offline and syncs later' }
       }
     },
     {
       id: 'gym', name: 'Z Gym', repo: 'Ahmed-Fahmy55/ZGym-Releases', exe: 'GymManager.exe', apk: 'ZGym.apk', icon: 'fitness_center', hero: 'dashboard',
-      // The price, in EGP: the same as one Z Shop branch.
+      // The price, in EGP: the same as Z Shop on one PC.
       pricing: { oneTime: 4000, trialDays: 7 },
       shots: ['checkin-ok', 'members', 'payments', 'shift', 'employees', 'supplements', 'reports'],
       guidePdf: 'docs/ZGym-User-Guide.pdf', privacy: 'gym/privacy.html', extraDocs: [],
@@ -616,31 +629,55 @@
       '<div class="lb" id="lb" role="dialog" aria-modal="true" hidden></div>';
   }
 
-  // Two plans side by side: one branch bought by the year, several branches by the month on the server.
+  // What a shop of this many branches pays a year, each branch past the included ones at its own step's price.
+  function branchesYear(n, count) {
+    var total = n.branchesYear;
+    for (var b = n.includedBranches + 1; b <= count; b++) {
+      total += n.extraBranches.filter(function (s) { return !s.to || b <= s.to; })[0].year;
+    }
+    return total;
+  }
+
+  // The plans side by side: one PC paid once, then the yearly ones on the server, where an app has them.
   function pricingSection(p, l, n) {
     var money = function (v) { return '<span class="ltr">' + v.toLocaleString('en-US') + '</span> ' + esc(l.currency); };
     var bigMoney = function (v) { return '<b class="ltr">' + v.toLocaleString('en-US') + '</b><em>' + esc(l.currency) + '</em>'; };
     var row = function (k, v) { return '<div class="plan-row"><span>' + esc(k) + '</span><b>' + v + '</b></div>'; };
     var ticks = function (items) { return '<ul class="ticks">' + map(items, function (b) { return '<li>' + ic('check') + '<span>' + esc(b) + '</span></li>'; }) + '</ul>'; };
-    var perYear = (n.perBranchYear || 0) * (n.exampleBranches || 0);
+    var yearly = function (v) { return money(v) + ' ' + esc(l.perYear); };
+    var num = function (v) { return '<span class="ltr">' + v + '</span>'; };
+    var server = !!(l.multi && n.branchesYear);
+    var tillRows = function (label) { return row(label, num(n.includedTills)) + row(l.extraTill, yearly(n.extraTillYear)); };
+    var branchRows = server ? map(n.extraBranches, function (s, i) {
+      var from = (i ? n.extraBranches[i - 1].to : n.includedBranches) + 1;
+      return row(l.multi.extra(from, s.to), yearly(s.year));
+    }) : '';
 
     return '<section id="pricing" class="wrap sec-top">' +
       '<div class="sec-head"><span class="eyebrow">' + esc(l.eyebrow) + '</span><h2 class="h2">' + esc(l.title) + '</h2><p class="sec-sub">' + esc(l.sub) + '</p></div>' +
-      '<div class="plans' + (l.multi && n.perBranchYear ? '' : ' plans-one') + '">' +
-        '<article class="plan' + (l.multi && n.perBranchYear ? '' : ' plan-gold') + '">' +
+      '<div class="plans' + (server ? '' : ' plans-one') + '">' +
+        '<article class="plan' + (server ? '' : ' plan-gold') + '">' +
           '<div class="plan-h"><span class="ibox">' + ic(p.icon || 'storefront') + '</span><div><h3>' + esc(l.single.name) + '</h3><p>' + esc(l.single.who) + '</p></div></div>' +
           '<div class="plan-price">' + bigMoney(n.oneTime) + '<span>' + esc(l.single.unit) + '</span></div>' +
           '<div class="plan-rows">' + row(l.single.yearly, esc(l.single.none)) + row(l.single.trial, '<span class="ltr">' + n.trialDays + '</span> ' + esc(l.days)) +
             row(l.maintenance, esc(l.maintenanceValue)) + '</div>' +
           ticks(l.single.items) +
         '</article>' +
-        (l.multi && n.perBranchYear ? '<article class="plan plan-gold">' +
+        (server ? '<article class="plan">' +
+          '<div class="plan-h"><span class="ibox">' + ic('point_of_sale') + '</span><div><h3>' + esc(l.tills.name) + '</h3><p>' + esc(l.tills.who) + '</p></div></div>' +
+          '<div class="plan-price">' + bigMoney(n.tillsYear) + '<span>' + esc(l.tills.unit) + '</span></div>' +
+          '<div class="plan-rows">' + tillRows(l.included) + row(l.setup, money(n.setup)) + row(l.maintenance, esc(l.maintenanceValue)) + '</div>' +
+          ticks(l.tills.items) +
+        '</article>' +
+        '<article class="plan plan-gold">' +
           '<div class="plan-h"><span class="ibox">' + ic('cloud_sync') + '</span><div><h3>' + esc(l.multi.name) + '</h3><p>' + esc(l.multi.who) + '</p></div></div>' +
-          '<div class="plan-price">' + bigMoney(n.perBranchYear) + '<span>' + esc(l.multi.unit) + '</span></div>' +
-          '<div class="plan-rows">' + row(l.multi.min, '<span class="ltr">' + n.minBranches + '</span>') + row(l.multi.setup, money(n.setup)) +
-            row(l.multi.warehouse, esc(l.free)) + row(l.multi.till, esc(l.free)) + row(l.maintenance, esc(l.maintenanceValue)) + '</div>' +
+          '<div class="plan-price">' + bigMoney(n.branchesYear) + '<span>' + esc(l.multi.unit) + '</span></div>' +
+          '<div class="plan-rows">' + branchRows + tillRows(l.includedPerBranch) + row(l.multi.warehouse, esc(l.free)) +
+            row(l.setup, money(n.setup)) + row(l.maintenance, esc(l.maintenanceValue)) + '</div>' +
           ticks(l.multi.items) +
-          '<p class="plan-example">' + esc(l.example(n.exampleBranches, (perYear).toLocaleString('en-US') + ' ' + l.currency, n.setup.toLocaleString('en-US') + ' ' + l.currency)) + '</p>' +
+          '<div class="plan-example"><b>' + esc(l.exampleTitle) + '</b>' + map(n.exampleBranches, function (c) {
+            return '<div>' + esc(l.exampleBranch(c)) + ' = ' + money(branchesYear(n, c)) + '</div>';
+          }) + '</div>' +
         '</article>' : '') +
       '</div>' +
       '<p class="plan-note">' + esc(l.maintenanceNote) + ' ' + esc(l.note) + '</p>' +
