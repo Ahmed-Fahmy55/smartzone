@@ -161,7 +161,7 @@
       // The prices, in EGP. Every figure on the pricing section comes from here.
       // extraBranches: what each branch past the ones included costs a year, up to the branch named (no `to`: every one after).
       pricing: {
-        oneTime: 4000, trialDays: 7, setup: 2000, includedTills: 2, extraTillYear: 1000,
+        oneTime: 4000, trialDays: 7, setup: 2000, includedTills: 2, extraTillYear: 500,
         tillsYear: 6000,
         branchesYear: 12000, includedBranches: 2, extraBranches: [{ to: 5, year: 3000 }, { year: 2000 }], exampleBranches: [3, 5, 10]
       },
